@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  
+  /* Clinical Precision Theme Colors - H S% L% format */
+  --color-background: hsl(210 20% 98%);
+  --color-foreground: hsl(215 25% 27%);
+  
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(215 25% 27%);
+  
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(215 25% 27%);
+  
+  --color-primary: hsl(220 80% 50%); /* Medical Blue */
+  --color-primary-foreground: hsl(0 0% 100%);
+  
+  --color-secondary: hsl(210 20% 94%);
+  --color-secondary-foreground: hsl(215 25% 27%);
+  
+  --color-muted: hsl(210 20% 94%);
+  --color-muted-foreground: hsl(215 15% 50%);
+  
+  --color-accent: hsl(210 30% 96%);
+  --color-accent-foreground: hsl(220 80% 45%);
+  
+  --color-destructive: hsl(0 84% 60%);
+  --color-destructive-foreground: hsl(0 0% 98%);
+  
+  --color-success: hsl(150 80% 35%);
+  --color-warning: hsl(35 90% 50%);
+  
+  --color-border: hsl(214 20% 90%);
+  --color-input: hsl(214 20% 90%);
+  --color-ring: hsl(220 80% 50%);
+  
+  --color-chart-1: hsl(220 80% 50%);
+  --color-chart-2: hsl(150 80% 35%);
+  --color-chart-3: hsl(35 90% 50%);
+  --color-chart-4: hsl(0 84% 60%);
+  --color-chart-5: hsl(260 60% 60%);
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Manrope', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-sm;
+  }
+  .clinical-shadow {
+    @apply shadow-[0_2px_12px_-4px_rgba(0,0,0,0.08)];
+  }
+}
